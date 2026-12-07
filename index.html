@@ -4,17 +4,66 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE-edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Lencho Taye Shoga is a student builder from Adama, Ethiopia, founder of EAGLOPEN Science and Technology Organization, and a maker of hardware, robots and AI for health."
+    />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Lencho Taye Portfolio - Home" />
+    <meta
+      property="og:description"
+      content="Student builder, founder of EAGLOPEN, and researcher working on hardware, robotics and AI for health."
+    />
+    <meta property="og:image" content="images/background.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lencho Taye Portfolio - Home" />
+    <meta
+      name="twitter:description"
+      content="Student builder, founder of EAGLOPEN, and researcher working on hardware, robotics and AI for health."
+    />
+    <meta name="twitter:image" content="images/background.png" />
     <title>Lencho Taye Portfolio - Home</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Lencho Taye Shoga",
+        "alternateName": "Lencho Taye",
+        "jobTitle": "Founder and CEO, EAGLOPEN Science and Technology Organization",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "EAGLOPEN Science and Technology Organization",
+          "url": "https://eaglopen.org"
+        },
+        "description": "Student builder from Adama, Ethiopia. Founder of EAGLOPEN Science and Technology Organization. Builder of hardware, robots and AI tools for health.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Adama",
+          "addressCountry": "ET"
+        },
+        "sameAs": [
+          "https://eaglopen.org",
+          "https://github.com/lenchataye",
+          "https://www.linkedin.com/in/lencho-taye-511367299",
+          "https://x.com/lenchataye",
+          "https://www.instagram.com/lenchataye"
+        ]
+      }
+    </script>
     <link rel="icon" type="image/png" href="images/support.png" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/header.css" />
     <link rel="stylesheet" href="css/home.css" />
+    <link rel="stylesheet" href="css/chapters.css" />
     <script
       src="https://kit.fontawesome.com/bc43529ae8.js"
       crossorigin="anonymous"
     ></script>
   </head>
   <body>
+    <!-- EAII news ribbon. Content comes from data/chapters-data.js -->
+    <div data-chapters-mount="ribbon" data-chapters-base="/projects-research"></div>
+
     <!-- Mind-Blowing Hamburger Menu -->
     <div class="hamburger-menu" id="hamburgerMenu">
       <i class="fa-solid fa-bars"></i>
@@ -43,6 +92,7 @@
           <li><a href="/projects-research"><i class="fa-solid fa-code"></i>Projects / Research</a></li>
           <li><a href="/mentors-collaborators"><i class="fa-solid fa-users"></i>Mentors & Collaborators</a></li>
           <li><a href="/contact"><i class="fa-solid fa-envelope"></i>Contact</a></li>
+          <li><a href="/projects-research#chapters"><i class="fa-solid fa-layer-group"></i>Chapters</a></li>
         </ul>
       </div>
       
@@ -208,6 +258,9 @@
         </div>
       </div>
     </div>
+
+    <!-- Latest chapters strip -->
+    <div data-chapters-mount="latest" data-chapters-base="/projects-research"></div>
 
     <script>
       // Mind-Blowing Hamburger Menu JavaScript
@@ -435,6 +488,8 @@
         new DynamicSlideshow();
       });
     </script>
+    <script src="data/chapters-data.js"></script>
+    <script src="js/chapters.js"></script>
   </body>
 </html>
 

@@ -4,12 +4,31 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE-edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Projects and research chapters from Lencho Taye: CPHIA 2026, YPC 2026 at the African Union, first place at the AgroINNOVATIONS festival in Russia, VIA+AI cervical cancer screening, hackathons and EAII incubation."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Lencho Taye Portfolio - Projects" />
+    <meta
+      property="og:description"
+      content="Seven chapters of work: public health, youth leadership, robotics, live projects, research, hackathons and incubation."
+    />
+    <meta property="og:image" content="images/chapters/russia-gallery-3.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lencho Taye Portfolio - Projects" />
+    <meta
+      name="twitter:description"
+      content="Seven chapters of work: public health, youth leadership, robotics, live projects, research, hackathons and incubation."
+    />
+    <meta name="twitter:image" content="images/chapters/russia-gallery-3.webp" />
     <title>Lencho Taye Portfolio - Projects</title>
     <link rel="icon" type="image/png" href="images/support.png" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/header.css" />
     <link rel="stylesheet" href="css/projects.css" />
     <link rel="stylesheet" href="css/amazing-footer.css" />
+    <link rel="stylesheet" href="css/chapters.css" />
     <script
       src="https://kit.fontawesome.com/bc43529ae8.js"
       crossorigin="anonymous"
@@ -60,6 +79,11 @@
           <li>
             <a href="/contact"
               ><i class="fa-solid fa-envelope"></i>Contact</a
+            >
+          </li>
+          <li>
+            <a href="/projects-research#chapters"
+              ><i class="fa-solid fa-layer-group"></i>Chapters</a
             >
           </li>
         </ul>
@@ -552,6 +576,13 @@
       </div>
     </div>
 
+    <!-- New chapters. Content comes from data/chapters-data.js -->
+    <div id="chapters" class="chapters-root">
+      <div data-chapters-mount="ribbon"></div>
+      <div data-chapters-mount="nav"></div>
+      <div data-chapters-mount="chapters"></div>
+    </div>
+
     <script>
       // Mind-Blowing Hamburger Menu JavaScript
       const hamburgerMenu = document.getElementById("hamburgerMenu");
@@ -830,6 +861,11 @@
               <span>Projects</span>
               <div class="btn-glow"></div>
             </a>
+            <a href="/projects-research#chapters" class="quick-link-btn projects-link">
+              <i class="fa-solid fa-layer-group"></i>
+              <span>Chapters</span>
+              <div class="btn-glow"></div>
+            </a>
             <a href="/contact" class="quick-link-btn contact-link">
               <i class="fa-solid fa-envelope"></i>
               <span>Contact</span>
@@ -1006,6 +1042,8 @@
         });
       });
     </script>
+    <script src="data/chapters-data.js"></script>
+    <script src="js/chapters.js"></script>
   </body>
 </html>
 
