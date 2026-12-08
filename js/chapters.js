@@ -185,29 +185,47 @@
     );
   }
 
-  function galleryBlock(items, title) {
+  function carouselBlock(items, opts) {
     if (!items || !items.length) return "";
+    opts = opts || {};
+    var label = opts.label || "Photo gallery";
+    var slides = items
+      .map(function (img, i) {
+        return (
+          '<button type="button" class="carousel-slide' + (i === 0 ? " is-active" : "") + '"' +
+          " data-lightbox" +
+          ' data-src="' + esc(img.src) + '"' +
+          ' data-width="' + esc(img.width) + '"' +
+          ' data-height="' + esc(img.height) + '"' +
+          ' data-alt="' + esc(img.alt) + '"' +
+          ' data-caption="' + esc(img.caption || img.alt) + '"' +
+          ' aria-label="Open photo: ' + esc(img.alt) + '"' +
+          ' aria-hidden="' + (i === 0 ? "false" : "true") + '"' +
+          ' tabindex="' + (i === 0 ? "0" : "-1") + '">' +
+          imgTag(img) +
+          (img.caption ? '<span class="carousel-caption">' + esc(img.caption) + "</span>" : "") +
+          "</button>"
+        );
+      })
+      .join("");
+    var dots =
+      items.length > 1
+        ? '<div class="carousel-dots">' +
+          items
+            .map(function (img, i) {
+              return (
+                '<button type="button" class="carousel-dot' + (i === 0 ? " is-active" : "") + '"' +
+                ' aria-label="Show photo ' + (i + 1) + " of " + items.length + '"></button>'
+              );
+            })
+            .join("") +
+          "</div>"
+        : "";
     return (
-      '<div class="gallery-block reveal">' +
-      '<h3 class="gallery-title">' + esc(title || "Gallery") + "</h3>" +
-      '<div class="gallery">' +
-      items
-        .map(function (img) {
-          return (
-            '<button type="button" class="gallery-item" data-lightbox' +
-            ' data-src="' + esc(img.src) + '"' +
-            ' data-width="' + esc(img.width) + '"' +
-            ' data-height="' + esc(img.height) + '"' +
-            ' data-alt="' + esc(img.alt) + '"' +
-            ' data-caption="' + esc(img.caption || img.alt) + '"' +
-            ' aria-label="Open photo: ' + esc(img.alt) + '">' +
-            imgTag(img) +
-            (img.caption ? '<span class="gallery-cap">' + esc(img.caption) + "</span>" : "") +
-            "</button>"
-          );
-        })
-        .join("") +
-      "</div></div>"
+      '<div class="media-carousel" data-carousel aria-roledescription="carousel" aria-label="' + esc(label) + '">' +
+      '<div class="carousel-stage">' + slides + "</div>" +
+      dots +
+      "</div>"
     );
   }
 
@@ -269,6 +287,14 @@
       extras += videoBlock(chapter.video);
     }
 
+    var aside =
+      chapter.gallery && chapter.gallery.length
+        ? '<div class="chapter-aside-block reveal">' +
+          (chapter.galleryTitle ? '<p class="aside-kicker">' + esc(chapter.galleryTitle) + "</p>" : "") +
+          carouselBlock(chapter.gallery, { label: chapter.galleryTitle || chapter.title }) +
+          "</div>"
+        : "";
+
     return (
       '<section class="chapter chapter--event chapter--' + esc(chapter.id) + ' chapter--' + esc(chapter.tone) + '" id="' + esc(chapter.id) + '" aria-labelledby="' + esc(chapter.id) + '-title">' +
       '<div class="chapter-media">' +
@@ -276,9 +302,13 @@
       '<div class="chapter-shade"></div>' +
       "</div>" +
       '<div class="chapter-inner">' +
+      '<div class="chapter-layout">' +
+      '<div class="chapter-main">' +
       chapterHead(chapter) +
       (extras ? '<div class="chapter-extra">' + extras + "</div>" : "") +
-      galleryBlock(chapter.gallery, chapter.galleryTitle) +
+      "</div>" +
+      (aside ? '<aside class="chapter-aside">' + aside + "</aside>" : "") +
+      "</div>" +
       "</div>" +
       "</section>"
     );
@@ -306,13 +336,6 @@
         return (
           '<article class="project-card' + (hasLive ? "" : " no-live") + (hasShot ? "" : " no-screenshot") + ' reveal" id="project-' + index + '">' +
           '<div class="project-card-inner">' +
-          '<div class="project-frame">' +
-          '<div class="browser-bar" aria-hidden="true">' +
-          '<span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>' +
-          '<span class="browser-url">' + esc(hasLive ? project.liveUrl : "Live link to be added") + "</span>" +
-          "</div>" +
-          '<div class="browser-view">' + frame + fallback + "</div>" +
-          "</div>" +
           '<div class="project-panel">' +
           '<p class="project-kicker">Try it yourself</p>' +
           "<h3>" + esc(project.title) + "</h3>" +
@@ -330,7 +353,15 @@
           project.whatToTry.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("") +
           "</ol></div>" +
           (project.todo ? "<!-- " + esc(project.todo) + " -->" : "") +
-          "</div></div></article>"
+          "</div>" +
+          '<div class="project-frame">' +
+          '<div class="browser-bar" aria-hidden="true">' +
+          '<span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>' +
+          '<span class="browser-url">' + esc(hasLive ? project.liveUrl : "Live link to be added") + "</span>" +
+          "</div>" +
+          '<div class="browser-view">' + frame + fallback + "</div>" +
+          "</div>" +
+          "</div></article>"
         );
       })
       .join("");
@@ -406,14 +437,14 @@
     return (
       '<section class="chapter chapter--research" id="' + esc(chapter.id) + '" aria-labelledby="' + esc(chapter.id) + '-title">' +
       '<div class="chapter-inner">' +
+      '<div class="chapter-layout">' +
+      '<div class="chapter-main">' +
       chapterHead(chapter) +
-      '<div class="research-grid">' +
-      "<div>" +
       '<div class="research-card why-card reveal"><h3>Why I am doing this</h3><p>' + esc(chapter.why) + "</p></div>" +
       '<div class="research-card reveal"><h3>The problem</h3><p>' + esc(chapter.problem) + "</p></div>" +
-      "</div>" +
-      "<div>" +
       '<div class="research-card reveal"><h3>How the test works</h3><p>' + esc(chapter.howTestWorks) + "</p></div>" +
+      "</div>" +
+      '<aside class="chapter-aside">' +
       '<div class="status-card reveal">' +
       '<div class="status-top"><span class="status-pill">' + esc(chapter.status.title) + '</span><span class="status-unverified">Not validated yet</span></div>' +
       '<div class="status-lists">' +
@@ -422,7 +453,8 @@
       "</div>" +
       '<p class="status-note">Early research. Nothing here is a clinical result.</p>' +
       "</div>" +
-      "</div>" +
+      '<div class="research-media-placeholder reveal">' + ICONS.camera + "<span>" + esc(chapter.mediaNote) + "</span></div>" +
+      "</aside>" +
       "</div>" +
       '<div class="pipeline-wrap reveal">' +
       '<div class="pipeline-head"><h3>My system in four steps</h3><span class="pipeline-cost">' + esc(chapter.cost) + "</span></div>" +
@@ -438,7 +470,6 @@
       '<div class="targets-head"><h3>' + esc(chapter.targets.title) + '</h3><span class="targets-note">' + esc(chapter.targets.note) + "</span></div>" +
       '<div class="targets">' + targets + "</div>" +
       "</div>" +
-      '<div class="research-media-placeholder reveal">' + ICONS.camera + "<span>" + esc(chapter.mediaNote) + "</span></div>" +
       "</div></section>"
     );
   }
@@ -448,21 +479,28 @@
   function renderHackathons(chapter) {
     var cards = chapter.cards
       .map(function (card) {
-        var first = card.images && card.images[0];
-        var media = first
-          ? '<button type="button" class="hack-open" data-lightbox' +
+        var media = "";
+        if (card.images && card.images.length > 1) {
+          media = carouselBlock(card.images, { label: card.title + " photos" });
+        } else if (card.images && card.images.length) {
+          var first = card.images[0];
+          media =
+            '<button type="button" class="hack-open" data-lightbox' +
             ' data-src="' + esc(first.src) + '" data-width="' + esc(first.width) + '" data-height="' + esc(first.height) + '"' +
             ' data-alt="' + esc(first.alt) + '" data-caption="' + esc(first.caption) + '"' +
-            ' aria-label="Open photo: ' + esc(first.alt) + '">' + imgTag(first) + "</button>"
-          : mediaPlaceholder("image", card.title + " photo placeholder");
+            ' aria-label="Open photo: ' + esc(first.alt) + '">' + imgTag(first) + "</button>";
+        } else {
+          media = mediaPlaceholder("image", card.title + " photo placeholder");
+        }
         return (
           '<article class="hack-card reveal">' +
-          '<div class="hack-media">' + media + "</div>" +
           '<div class="hack-body">' +
           "<h3>" + esc(card.title) + "</h3>" +
           '<p class="hack-caption">' + esc(card.caption) + "</p>" +
           '<p class="hack-text">' + esc(card.text) + "</p>" +
-          "</div></article>"
+          "</div>" +
+          '<div class="hack-media">' + media + "</div>" +
+          "</article>"
         );
       })
       .join("");
@@ -496,7 +534,9 @@
     return (
       '<section class="chapter chapter--eaii" id="' + esc(chapter.id) + '" aria-labelledby="' + esc(chapter.id) + '-title">' +
       '<div class="chapter-inner">' +
-      chapterHead(chapter) +
+      '<div class="chapter-layout">' +
+      '<div class="chapter-main">' + chapterHead(chapter) + "</div>" +
+      '<aside class="chapter-aside">' +
       '<div class="eaii-panel reveal">' +
       '<span class="eaii-selected">' + ICONS.seal + "Selected</span>" +
       '<div class="eaii-steps">' + steps + "</div>" +
@@ -505,6 +545,8 @@
       '<div class="eaii-fact"><span>Cohort details</span><strong>' + esc(chapter.cohortDetails) + "</strong></div>" +
       "</div>" +
       '<div class="eaii-image-placeholder">' + esc(chapter.imageNote) + "</div>" +
+      "</div>" +
+      "</aside>" +
       "</div>" +
       "</div></section>"
     );
@@ -679,6 +721,78 @@
     if (!card) return;
     var on = card.classList.toggle("show-fallback");
     btn.textContent = on ? "Show live preview" : "Preview blocked?";
+  });
+
+  /* ------------------------------- carousels ------------------------------ */
+
+  document.querySelectorAll("[data-carousel]").forEach(function (root) {
+    var slides = root.querySelectorAll(".carousel-slide");
+    var dots = root.querySelectorAll(".carousel-dot");
+    if (slides.length < 2) return;
+
+    var index = 0;
+    var timer = null;
+    var interval = 4200;
+
+    function show(next) {
+      index = (next + slides.length) % slides.length;
+      slides.forEach(function (slide, i) {
+        var on = i === index;
+        slide.classList.toggle("is-active", on);
+        slide.setAttribute("aria-hidden", on ? "false" : "true");
+        slide.setAttribute("tabindex", on ? "0" : "-1");
+      });
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle("is-active", i === index);
+        dot.setAttribute("aria-pressed", i === index ? "true" : "false");
+      });
+    }
+
+    function stop() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function start() {
+      if (reducedMotion) return;
+      stop();
+      timer = setInterval(function () {
+        show(index + 1);
+      }, interval);
+    }
+
+    dots.forEach(function (dot, i) {
+      dot.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+      dot.addEventListener("click", function () {
+        show(i);
+        start();
+      });
+    });
+
+    root.addEventListener("mouseenter", stop);
+    root.addEventListener("mouseleave", start);
+    root.addEventListener("focusin", stop);
+    root.addEventListener("focusout", function (event) {
+      if (!root.contains(event.relatedTarget)) start();
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) start();
+            else stop();
+          });
+        },
+        { threshold: 0.15 }
+      ).observe(root);
+    } else {
+      start();
+    }
+
+    show(0);
   });
 
   /* -------------------------------- reveal -------------------------------- */
