@@ -99,15 +99,23 @@ window.PORTFOLIO_CHAPTERS = {
         alt: "AgroINNOVATIONS festival backdrop in Russia"
       },
       gallery: [
-        { src: "images/chapters/russia-gallery-1.webp", width: 960, height: 1280, alt: "Lencho at the AgroINNOVATIONS festival", caption: "AgroINNOVATIONS festival" },
-        { src: "images/chapters/russia-gallery-2.webp", width: 960, height: 1280, alt: "Competition floor at the AgroINNOVATIONS festival", caption: "The competition floor" },
-        { src: "images/chapters/russia-gallery-3.webp", width: 1200, height: 900, alt: "Presentation at the AgroINNOVATIONS festival", caption: "Presenting the work" },
-        { src: "images/chapters/russia-gallery-4.webp", width: 1200, height: 900, alt: "Second presentation photo from Russia", caption: "Presenting EAGLOPEN" }
+        { src: "images/new%20images/russia-presentation1.jpg", width: 1200, height: 900, alt: "Lencho Taye presenting at the BRICS+ ecology competition in Russia", caption: "Presenting in Russia" },
+        { src: "images/new%20images/russia-presentation2.jpg", width: 1200, height: 900, alt: "Lencho Taye during the BRICS+ ecology competition presentation", caption: "BRICS+ competition" },
+        { src: "images/new%20images/russia-competition.jpg", width: 1200, height: 900, alt: "Lencho Taye at the BRICS+ ecology competition venue", caption: "At the competition" },
+        { src: "images/new%20images/russia-competition1.jpg", width: 1200, height: 900, alt: "Lencho Taye with participants at the BRICS+ ecology competition", caption: "With participants" }
       ],
       video: {
-        status: "placeholder",
-        title: "Russia video",
-        note: "The video is not in the repository yet."
+        status: "local",
+        title: "AgroINNOVATIONS in Russia",
+        note: "The field monitoring robots, the hardware, and the first place win, on video.",
+        src: "images/new%20images/Lencho%20AgroInnovations.mp4",
+        url: null,
+        poster: {
+          src: "images/new%20images/russia-presentation1.jpg",
+          width: 1200,
+          height: 900,
+          alt: "Lencho Taye presenting in Russia"
+        }
       },
       eaglopen: {
         title: "EAGLOPEN Science and Technology Organization",
@@ -139,8 +147,8 @@ window.PORTFOLIO_CHAPTERS = {
         alt: "CPHIA 2026 at the Addis International Convention Center"
       },
       gallery: [
-        { src: "images/chapters/cphia-gallery-1.webp", width: 1086, height: 1448, alt: "CPHIA 2026 in Addis Ababa", caption: "CPHIA 2026" },
-        { src: "images/chapters/cphia-gallery-2.webp", width: 1086, height: 1448, alt: "CPHIA 2026 flag display", caption: "The CPHIA flag" }
+        { src: "images/new%20images/cphia1.jpg", width: 1200, height: 900, alt: "Lencho Taye at the International Conference on Public Health in Africa", caption: "At CPHIA 2025" },
+        { src: "images/new%20images/cphia-flag.jpg", width: 1200, height: 900, alt: "Lencho Taye at CPHIA 2025", caption: "Africa CDC, Durban" }
       ],
       abstract: {
         title: "[ABSTRACT TITLE]",
@@ -149,14 +157,15 @@ window.PORTFOLIO_CHAPTERS = {
       },
       video: {
         status: "embed",
-        title: "CPHIA 2026 video",
+        title: "CPHIA 2026 highlights",
+        note: "From the conference floor at Africa's biggest public health meeting.",
         youtubeId: "uZVLp4bAdQQ",
         url: "https://youtu.be/uZVLp4bAdQQ",
         poster: {
-          src: "images/chapters/cphia-gallery-2.webp",
-          width: 1086,
-          height: 1448,
-          alt: "CPHIA 2026"
+          src: "images/new%20images/cphia1.jpg",
+          width: 1200,
+          height: 900,
+          alt: "Lencho Taye at CPHIA 2025"
         }
       },
       galleryTitle: "From CPHIA"
@@ -182,24 +191,25 @@ window.PORTFOLIO_CHAPTERS = {
         alt: "Africa CDC Youth Pre Conference 2026 at the African Union"
       },
       gallery: [
-        { src: "images/chapters/ypc-gallery-1.webp", width: 1086, height: 1448, alt: "YPC 2026 in Addis Ababa", caption: "YPC 2026" },
-        { src: "images/chapters/ypc-gallery-2.webp", width: 1086, height: 1448, alt: "YPC 2026 delegates", caption: "Young delegates" },
-        { src: "images/chapters/ypc-gallery-3.webp", width: 1200, height: 800, alt: "YPC 2026 session at the African Union", caption: "In session" },
-        { src: "images/chapters/ypc-gallery-4.webp", width: 1200, height: 800, alt: "YPC 2026 gathering", caption: "The gathering" },
-        { src: "images/chapters/ypc-gallery-5.webp", width: 960, height: 1280, alt: "YPC 2026 with delegates at the African Union", caption: "With delegates" },
-        { src: "images/chapters/ypc-gallery-6.webp", width: 960, height: 1280, alt: "YPC 2026 with more delegates", caption: "With delegates" },
-        { src: "images/chapters/ypc-gallery-7.webp", width: 1086, height: 1448, alt: "YPC 2026 with people at the African Union", caption: "With people at the Union" }
+        { src: "images/new%20images/ypc1.jpg", width: 1200, height: 900, alt: "Lencho Taye at the 6th International Youth Peace Conference", caption: "At YPC 2026" },
+        { src: "images/new%20images/ypc2.jpg", width: 1200, height: 900, alt: "Lencho Taye at the 6th International Youth Peace Conference", caption: "Youth Peace Conference" },
+        { src: "images/new%20images/ypc3.jpg", width: 1200, height: 900, alt: "Lencho Taye at the 6th International Youth Peace Conference", caption: "At the conference" },
+        { src: "images/new%20images/ypc4.jpg", width: 1200, height: 900, alt: "Lencho Taye at the African Union during the 6th International Youth Peace Conference", caption: "African Union" },
+        { src: "images/new%20images/ypc-with-delegates1.jpg", width: 1200, height: 900, alt: "Lencho Taye with delegates at the Youth Peace Conference", caption: "With delegates" },
+        { src: "images/new%20images/ypc-with-delegates2.jpg", width: 1200, height: 900, alt: "Lencho Taye with delegates at the Youth Peace Conference", caption: "With delegates" },
+        { src: "images/new%20images/ypc-with-people.jpg", width: 1200, height: 900, alt: "Lencho Taye with participants at the Youth Peace Conference", caption: "With participants" }
       ],
       video: {
         status: "embed",
-        title: "YPC 2026 video",
+        title: "YPC 2026 at the African Union",
+        note: "The Youth Pre Conference session, recorded live.",
         youtubeId: "WTd65rWUcdo",
         url: "https://www.youtube.com/live/WTd65rWUcdo",
         poster: {
-          src: "images/chapters/ypc-gallery-7.webp",
-          width: 1086,
-          height: 1448,
-          alt: "YPC 2026 at the African Union"
+          src: "images/new%20images/ypc1.jpg",
+          width: 1200,
+          height: 900,
+          alt: "Lencho Taye at the African Union"
         }
       },
       galleryTitle: "From the African Union"
@@ -216,8 +226,8 @@ window.PORTFOLIO_CHAPTERS = {
         {
           title: "ePharmacy",
           story: "A digital pharmacy I built to make buying medicine easier. Open it and see how it works.",
-          liveUrl: null,
-          liveLabel: "Live link to be added",
+          liveUrl: "https://harambe-pharmacy.pages.dev",
+          liveLabel: "Open live site",
           tech: ["Tech stack to be added."],
           screenshot: null,
           whatToTry: [
@@ -225,7 +235,7 @@ window.PORTFOLIO_CHAPTERS = {
             "Second thing to try: to be added.",
             "Third thing to try: to be added."
           ],
-          todo: "TODO_FILL_ME: live URL, tech stack, real features for the what to try list, and a screenshot."
+          todo: "TODO_FILL_ME: tech stack, real features for the what to try list, and a screenshot."
         },
         {
           title: "Arsi Bale Mountains Flora Archive",
@@ -312,8 +322,8 @@ window.PORTFOLIO_CHAPTERS = {
           caption: "Algorithms in Addis Ababa.",
           text: "I studied algorithms under Professor Jelani Nelson of UC Berkeley in Addis Ababa.",
           images: [
-            { src: "images/chapters/addiscoder-1.webp", width: 1200, height: 1600, alt: "AddisCoder dorm in Addis Ababa", caption: "AddisCoder, Addis Ababa" },
-            { src: "images/chapters/addiscoder-2.webp", width: 1200, height: 1600, alt: "Second AddisCoder dorm photo", caption: "AddisCoder, Addis Ababa" }
+            { src: "images/new%20images/addiscoder-dorm1.jpg", width: 1200, height: 900, alt: "Lencho Taye at the AddisCoder 2024 summer program", caption: "AddisCoder 2024" },
+            { src: "images/new%20images/addiscoder-dorm2.jpg", width: 1200, height: 900, alt: "Lencho Taye during the AddisCoder 2024 summer program", caption: "AddisCoder 2024" }
           ]
         },
         {

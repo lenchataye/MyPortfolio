@@ -173,15 +173,15 @@
 
   function chapterHead(chapter) {
     return (
-      '<header class="chapter-head reveal">' +
-      '<p class="chapter-label">' + esc(chapter.label) + "</p>" +
-      '<h2 class="chapter-title" id="' + esc(chapter.id) + '-title">' + esc(chapter.title) + "</h2>" +
+      '<div class="content-header">' +
+      '<p class="project-kicker chapter-label">' + esc(chapter.label) + "</p>" +
+      '<h2 id="' + esc(chapter.id) + '-title">' + esc(chapter.title) + "</h2>" +
       (chapter.meta && chapter.meta.length
-        ? '<p class="chapter-meta">' + chapter.meta.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + "</p>"
+        ? '<div class="project-meta chapter-meta">' + chapter.meta.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + "</div>"
         : "") +
-      '<p class="chapter-story">' + esc(chapter.story) + "</p>" +
-      statChips(chapter.stats) +
-      "</header>"
+      "</div>" +
+      '<div class="project-description"><p class="chapter-story">' + esc(chapter.story) + "</p></div>" +
+      statChips(chapter.stats)
     );
   }
 
@@ -192,19 +192,10 @@
     var slides = items
       .map(function (img, i) {
         return (
-          '<button type="button" class="carousel-slide' + (i === 0 ? " is-active" : "") + '"' +
-          " data-lightbox" +
-          ' data-src="' + esc(img.src) + '"' +
-          ' data-width="' + esc(img.width) + '"' +
-          ' data-height="' + esc(img.height) + '"' +
-          ' data-alt="' + esc(img.alt) + '"' +
-          ' data-caption="' + esc(img.caption || img.alt) + '"' +
-          ' aria-label="Open photo: ' + esc(img.alt) + '"' +
-          ' aria-hidden="' + (i === 0 ? "false" : "true") + '"' +
-          ' tabindex="' + (i === 0 ? "0" : "-1") + '">' +
+          '<div class="carousel-slide' + (i === 0 ? " is-active" : "") + '"' +
+          ' aria-hidden="' + (i === 0 ? "false" : "true") + '">' +
           imgTag(img) +
-          (img.caption ? '<span class="carousel-caption">' + esc(img.caption) + "</span>" : "") +
-          "</button>"
+          "</div>"
         );
       })
       .join("");
@@ -231,26 +222,40 @@
 
   function videoBlock(video) {
     if (!video) return "";
-    if (video.status === "embed" && video.youtubeId) {
-      return (
-        '<div class="video-card reveal">' +
-        '<div class="video-frame">' +
+
+    var poster = video.poster ? imgTag(video.poster, 'class="video-poster-img"') : "";
+    var player = "";
+
+    if (video.status === "local" && video.src) {
+      player =
+        '<video class="chapter-video" controls preload="metadata" playsinline' +
+        (video.poster ? ' poster="' + esc(video.poster.src) + '"' : "") +
+        ">" +
+        '<source src="' + esc(video.src) + '" type="video/mp4">' +
+        "Your browser does not support the video tag." +
+        "</video>";
+    } else if (video.status === "embed" && video.youtubeId) {
+      player =
         '<button type="button" class="video-facade" data-video-id="' + esc(video.youtubeId) + '" data-video-title="' + esc(video.title) + '" aria-label="Play video: ' + esc(video.title) + '">' +
-        (video.poster ? imgTag(video.poster) : "") +
-        '<span class="video-play">' + ICONS.play + "</span>" +
+        poster +
+        '<span class="video-shade" aria-hidden="true"></span>' +
+        '<span class="video-play-btn" aria-hidden="true">' + ICONS.play + "</span>" +
         '<span class="video-label">' + esc(video.title) + "</span>" +
-        "</button>" +
-        "</div>" +
-        '<p class="video-caption"><span>' + esc(video.title) + '</span><a href="' + esc(video.url) + '" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>' +
-        "</div>"
-      );
+        "</button>";
+    } else {
+      return "";
     }
+
     return (
-      '<div class="video-card reveal">' +
-      '<div class="video-placeholder">' +
-      ICONS.video +
-      "<strong>" + esc(video.title) + "</strong>" +
-      "<span>" + esc(video.note) + "</span>" +
+      '<div class="video-section chapter-video-section">' +
+      '<div class="video-container">' +
+      '<div class="video-wrapper">' + player + "</div>" +
+      '<div class="video-info">' +
+      '<p class="video-kicker">Watch</p>' +
+      "<h3>" + esc(video.title) + "</h3>" +
+      (video.note ? "<p>" + esc(video.note) + "</p>" : "") +
+      (video.url ? '<a class="btn-chapter" href="' + esc(video.url) + '" target="_blank" rel="noopener noreferrer">Watch on YouTube \u2197</a>' : "") +
+      "</div>" +
       "</div></div>"
     );
   }
@@ -283,32 +288,28 @@
         '<a class="btn-chapter" href="' + esc(chapter.eaglopen.href) + '" target="_blank" rel="noopener noreferrer">' + esc(chapter.eaglopen.cta) + " \u2197</a>" +
         "</div>";
     }
-    if (chapter.video) {
-      extras += videoBlock(chapter.video);
-    }
 
-    var aside =
+    var video = chapter.video ? videoBlock(chapter.video) : "";
+    var visual =
       chapter.gallery && chapter.gallery.length
-        ? '<div class="chapter-aside-block reveal">' +
-          (chapter.galleryTitle ? '<p class="aside-kicker">' + esc(chapter.galleryTitle) + "</p>" : "") +
+        ? '<div class="project-visual chapter-visual reveal">' +
+          '<div class="image-container chapter-image-container">' +
           carouselBlock(chapter.gallery, { label: chapter.galleryTitle || chapter.title }) +
+          "</div>" +
           "</div>"
         : "";
 
     return (
-      '<section class="chapter chapter--event chapter--' + esc(chapter.id) + ' chapter--' + esc(chapter.tone) + '" id="' + esc(chapter.id) + '" aria-labelledby="' + esc(chapter.id) + '-title">' +
-      '<div class="chapter-media">' +
-      imgTag(chapter.backdrop, 'class="chapter-bg"') +
-      '<div class="chapter-shade"></div>' +
-      "</div>" +
+      '<section class="chapter chapter--event chapter--' + esc(chapter.id) + '" id="' + esc(chapter.id) + '" aria-labelledby="' + esc(chapter.id) + '-title">' +
       '<div class="chapter-inner">' +
-      '<div class="chapter-layout">' +
-      '<div class="chapter-main">' +
+      '<div class="project-item chapter-item event-item">' +
+      '<div class="project-content chapter-content event-copy">' +
       chapterHead(chapter) +
-      (extras ? '<div class="chapter-extra">' + extras + "</div>" : "") +
       "</div>" +
-      (aside ? '<aside class="chapter-aside">' + aside + "</aside>" : "") +
+      visual +
       "</div>" +
+      (extras ? '<div class="chapter-extra event-extras">' + extras + "</div>" : "") +
+      (video ? '<div class="chapter-video-wrap">' + video + "</div>" : "") +
       "</div>" +
       "</section>"
     );
@@ -334,25 +335,26 @@
           "</div></div>";
 
         return (
-          '<article class="project-card' + (hasLive ? "" : " no-live") + (hasShot ? "" : " no-screenshot") + ' reveal" id="project-' + index + '">' +
+          '<article class="project-card' + (hasLive ? "" : " no-live") + (hasShot ? "" : " no-screenshot") + '" id="project-' + index + '">' +
           '<div class="project-card-inner">' +
-          '<div class="project-panel">' +
-          '<p class="project-kicker">Try it yourself</p>' +
-          "<h3>" + esc(project.title) + "</h3>" +
-          '<p class="project-story">' + esc(project.story) + "</p>" +
+          '<div class="project-panel project-content chapter-content">' +
+          '<div class="content-header">' +
+          '<p class="project-kicker chapter-label">Try it yourself</p>' +
+          "<h2>" + esc(project.title) + "</h2>" +
+          "</div>" +
+          '<div class="project-description"><p class="chapter-story">' + esc(project.story) + "</p></div>" +
           '<div class="detail-row"><span class="detail-label">Tech used</span><div class="detail-value">' +
           project.tech.map(function (t) { return '<span class="tech-pill">' + esc(t) + "</span>"; }).join("") +
           "</div></div>" +
           '<div class="project-actions">' +
           (hasLive
-            ? '<a class="btn-chapter" href="' + esc(project.liveUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(project.liveLabel) + " \u2197</a>"
+            ? '<a class="btn-chapter action-btn primary" href="' + esc(project.liveUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(project.liveLabel) + " \u2197</a>"
             : '<span class="btn-chapter is-disabled" aria-disabled="true">' + esc(project.liveLabel) + "</span>") +
-          (hasLive ? '<button type="button" class="btn-chapter" data-toggle-fallback>Preview blocked?</button>' : "") +
+          (hasLive ? '<button type="button" class="btn-chapter action-btn secondary" data-toggle-fallback>Preview blocked?</button>' : "") +
           "</div>" +
           '<div class="try-list"><h4>What to try</h4><ol>' +
           project.whatToTry.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("") +
           "</ol></div>" +
-          (project.todo ? "<!-- " + esc(project.todo) + " -->" : "") +
           "</div>" +
           '<div class="project-frame">' +
           '<div class="browser-bar" aria-hidden="true">' +
@@ -369,186 +371,78 @@
     return (
       '<section class="chapter chapter--projects" id="' + esc(chapter.id) + '" aria-labelledby="' + esc(chapter.id) + '-title">' +
       '<div class="chapter-inner">' +
+      '<div class="project-content chapter-content chapter-intro" style="margin-bottom:40px;">' +
       chapterHead(chapter) +
+      "</div>" +
       '<div class="projects-list">' + cards + "</div>" +
       "</div></section>"
     );
   }
 
-  /* ------------------------------- research ------------------------------- */
-
   function renderResearch(chapter) {
-    var nodes = [
-      { x: 90, label: "Mount" },
-      { x: 363, label: "Capture" },
-      { x: 636, label: "Analyze" },
-      { x: 910, label: "Decide" }
-    ];
+    var points = (chapter.why ? '<div class="abstract-card reveal"><p class="abstract-label">Why</p><p>' + esc(chapter.why) + '</p></div>' : '') +
+      (chapter.statusNow ? '<div class="abstract-card reveal"><p class="abstract-label">Status now</p><p>' + esc(chapter.statusNow) + '</p></div>' : '') +
+      (chapter.vision ? '<div class="abstract-card reveal"><p class="abstract-label">Vision</p><p>' + esc(chapter.vision) + '</p></div>' : '');
 
-    var svg =
-      '<svg class="pipeline-svg" viewBox="0 0 1000 160" aria-hidden="true" focusable="false">' +
-      '<path class="pipeline-path" d="M90 62 H910" pathLength="1000"/>' +
-      nodes
-        .map(function (node, i) {
-          return (
-            '<g class="pipeline-node">' +
-            '<circle cx="' + node.x + '" cy="62" r="27"/>' +
-            '<text class="node-number" x="' + node.x + '" y="63">' + (i + 1) + "</text>" +
-            '<text class="node-title" x="' + node.x + '" y="122">' + node.label + "</text>" +
-            "</g>"
-          );
-        })
-        .join("") +
-      "</svg>";
-
-    var steps = chapter.system
-      .map(function (step) {
-        return (
-          '<div class="pipeline-step">' +
-          "<h4>" + esc(step.step) + ". " + esc(step.title) + "</h4>" +
-          "<p>" + esc(step.text) + "</p>" +
-          "</div>"
-        );
-      })
-      .join("");
-
-    var roadmap = chapter.roadmap.phases
-      .map(function (phase) {
-        return (
-          "<li><h4>" + esc(phase.name) + "</h4><ul>" +
-          phase.tasks.map(function (task) { return "<li>" + esc(task) + "</li>"; }).join("") +
-          "</ul></li>"
-        );
-      })
-      .join("");
-
-    var targets = chapter.targets.items
-      .map(function (target) {
-        return (
-          '<div class="target">' +
-          '<div class="target-tag">Target</div>' +
-          "<strong>" + esc(target.value) + "</strong>" +
-          "<span>" + esc(target.label) + "</span>" +
-          "</div>"
-        );
-      })
-      .join("");
+    var media = (chapter.images && chapter.images.length)
+      ? '<div class="project-visual chapter-visual"><div class="image-container chapter-image-container">' + carouselBlock(chapter.images, { label: chapter.title }) + '</div></div>'
+      : '<div class="project-visual chapter-visual"><div class="image-container chapter-image-container"><div class="media-placeholder" style="height:400px;display:flex;align-items:center;justify-content:center;color:#8a2be2;">' + (ICONS.image || '') + '</div></div></div>';
 
     return (
       '<section class="chapter chapter--research" id="' + esc(chapter.id) + '" aria-labelledby="' + esc(chapter.id) + '-title">' +
       '<div class="chapter-inner">' +
-      '<div class="chapter-layout">' +
-      '<div class="chapter-main">' +
+      '<div class="project-item chapter-item">' +
+      '<div class="project-content chapter-content">' +
       chapterHead(chapter) +
-      '<div class="research-card why-card reveal"><h3>Why I am doing this</h3><p>' + esc(chapter.why) + "</p></div>" +
-      '<div class="research-card reveal"><h3>The problem</h3><p>' + esc(chapter.problem) + "</p></div>" +
-      '<div class="research-card reveal"><h3>How the test works</h3><p>' + esc(chapter.howTestWorks) + "</p></div>" +
-      "</div>" +
-      '<aside class="chapter-aside">' +
-      '<div class="status-card reveal">' +
-      '<div class="status-top"><span class="status-pill">' + esc(chapter.status.title) + '</span><span class="status-unverified">Not validated yet</span></div>' +
-      '<div class="status-lists">' +
-      "<div><h4>Where it stands</h4><ul>" + chapter.status.facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul></div>" +
-      '<div><h4>Next stages</h4><ul class="next-list">' + chapter.status.next.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul></div>" +
-      "</div>" +
-      '<p class="status-note">Early research. Nothing here is a clinical result.</p>' +
-      "</div>" +
-      '<div class="research-media-placeholder reveal">' + ICONS.camera + "<span>" + esc(chapter.mediaNote) + "</span></div>" +
-      "</aside>" +
-      "</div>" +
-      '<div class="pipeline-wrap reveal">' +
-      '<div class="pipeline-head"><h3>My system in four steps</h3><span class="pipeline-cost">' + esc(chapter.cost) + "</span></div>" +
-      svg +
-      '<div class="pipeline-steps">' + steps + "</div>" +
-      '<p class="pipeline-note">' + esc(chapter.privacyNote) + "</p>" +
-      "</div>" +
-      '<div class="roadmap-block reveal">' +
-      '<div class="roadmap-head"><h3>' + esc(chapter.roadmap.title) + '</h3><span class="roadmap-week">Three phases</span></div>' +
-      '<ol class="roadmap">' + roadmap + "</ol>" +
-      "</div>" +
-      '<div class="targets-block reveal">' +
-      '<div class="targets-head"><h3>' + esc(chapter.targets.title) + '</h3><span class="targets-note">' + esc(chapter.targets.note) + "</span></div>" +
-      '<div class="targets">' + targets + "</div>" +
-      "</div>" +
-      "</div></section>"
+      '<div class="chapter-extra">' + points + '</div>' +
+      '</div>' +
+      media +
+      '</div>' +
+      '</div></section>'
     );
   }
 
-  /* ------------------------------ hackathons ------------------------------ */
-
   function renderHackathons(chapter) {
-    var cards = chapter.cards
-      .map(function (card) {
-        var media = "";
-        if (card.images && card.images.length > 1) {
-          media = carouselBlock(card.images, { label: card.title + " photos" });
-        } else if (card.images && card.images.length) {
-          var first = card.images[0];
-          media =
-            '<button type="button" class="hack-open" data-lightbox' +
-            ' data-src="' + esc(first.src) + '" data-width="' + esc(first.width) + '" data-height="' + esc(first.height) + '"' +
-            ' data-alt="' + esc(first.alt) + '" data-caption="' + esc(first.caption) + '"' +
-            ' aria-label="Open photo: ' + esc(first.alt) + '">' + imgTag(first) + "</button>";
-        } else {
-          media = mediaPlaceholder("image", card.title + " photo placeholder");
-        }
-        return (
-          '<article class="hack-card reveal">' +
-          '<div class="hack-body">' +
-          "<h3>" + esc(card.title) + "</h3>" +
-          '<p class="hack-caption">' + esc(card.caption) + "</p>" +
-          '<p class="hack-text">' + esc(card.text) + "</p>" +
-          "</div>" +
-          '<div class="hack-media">' + media + "</div>" +
-          "</article>"
-        );
-      })
-      .join("");
+    var cards = (chapter.cards || []).map(function(card){
+      var img = (card.images && card.images.length)
+        ? '<div class="project-visual chapter-visual"><div class="image-container chapter-image-container">' + carouselBlock(card.images, { label: card.title }) + '</div></div>'
+        : '<div class="project-visual chapter-visual"><div class="image-container chapter-image-container"><div class="media-placeholder" style="height:320px;display:flex;align-items:center;justify-content:center;color:#8a2be2;">' + (ICONS.camera || '') + '</div></div></div>';
+      return (
+        '<div class="project-item chapter-item">' +
+        '<div class="project-content chapter-content">' +
+        '<div class="content-header"><p class="project-kicker chapter-label">' + esc(chapter.label || 'Program') + '</p><h2>' + esc(card.title) + '</h2></div>' +
+        '<div class="project-description"><p class="chapter-story">' + esc(card.text || card.caption || '') + '</p></div>' +
+        '</div>' +
+        img +
+        '</div>'
+      );
+    }).join('');
 
     return (
       '<section class="chapter chapter--hackathons" id="' + esc(chapter.id) + '" aria-labelledby="' + esc(chapter.id) + '-title">' +
       '<div class="chapter-inner">' +
-      chapterHead(chapter) +
-      '<div class="hack-grid">' + cards + "</div>" +
-      '<p class="hack-note">' + esc(chapter.note) + "</p>" +
-      "</div></section>"
+      '<div class="project-content chapter-content chapter-intro" style="margin-bottom:40px;">' + chapterHead(chapter) + '</div>' +
+      cards +
+      '</div></section>'
     );
   }
 
-  /* --------------------------------- EAII --------------------------------- */
-
   function renderEaii(chapter) {
-    var stepIcons = [ICONS.bulb, ICONS.gears, ICONS.box];
-    var steps = chapter.steps
-      .map(function (step, i) {
-        return (
-          '<div class="eaii-step">' +
-          '<div class="eaii-step-icon">' + stepIcons[i] + "</div>" +
-          '<div class="eaii-step-name">' + esc(step.name) + "</div>" +
-          "</div>" +
-          (i < chapter.steps.length - 1 ? '<div class="eaii-arrow" aria-hidden="true">\u2192</div>' : "")
-        );
-      })
-      .join("");
-
+    var details = '<div class="abstract-card reveal"><p class="abstract-label">Project</p><p>' + esc(chapter.projectName || '') + '</p></div>' +
+      '<div class="abstract-card reveal"><p class="abstract-label">Cohort details</p><p>' + esc(chapter.cohortDetails || '') + '</p></div>' +
+      (chapter.note ? '<div class="abstract-card reveal"><p class="abstract-label">Note</p><p>' + esc(chapter.note) + '</p></div>' : '');
+    var media = '<div class="project-visual chapter-visual"><div class="image-container chapter-image-container"><div class="media-placeholder" style="height:400px;display:flex;align-items:center;justify-content:center;color:#8a2be2;flex-direction:column;gap:10px;">' + (ICONS.seal || '') + '<span style="color:#ababab;font-size:14px;">EAII Incubation</span></div></div></div>';
     return (
       '<section class="chapter chapter--eaii" id="' + esc(chapter.id) + '" aria-labelledby="' + esc(chapter.id) + '-title">' +
       '<div class="chapter-inner">' +
-      '<div class="chapter-layout">' +
-      '<div class="chapter-main">' + chapterHead(chapter) + "</div>" +
-      '<aside class="chapter-aside">' +
-      '<div class="eaii-panel reveal">' +
-      '<span class="eaii-selected">' + ICONS.seal + "Selected</span>" +
-      '<div class="eaii-steps">' + steps + "</div>" +
-      '<div class="eaii-facts">' +
-      '<div class="eaii-fact"><span>Project</span><strong>' + esc(chapter.projectName) + "</strong></div>" +
-      '<div class="eaii-fact"><span>Cohort details</span><strong>' + esc(chapter.cohortDetails) + "</strong></div>" +
-      "</div>" +
-      '<div class="eaii-image-placeholder">' + esc(chapter.imageNote) + "</div>" +
-      "</div>" +
-      "</aside>" +
-      "</div>" +
-      "</div></section>"
+      '<div class="project-item chapter-item">' +
+      '<div class="project-content chapter-content">' +
+      chapterHead(chapter) +
+      '<div class="chapter-extra">' + details + '</div>' +
+      '</div>' +
+      media +
+      '</div>' +
+      '</div></section>'
     );
   }
 
@@ -793,6 +687,25 @@
     }
 
     show(0);
+  });
+
+  /* ------------------------------ video play ------------------------------ */
+
+  document.querySelectorAll(".video-facade").forEach(function (facade) {
+    facade.addEventListener("click", function () {
+      var id = facade.getAttribute("data-video-id");
+      if (!id) return;
+      var title = facade.getAttribute("data-video-title") || "YouTube video";
+      var frame = document.createElement("iframe");
+      frame.className = "youtube-video";
+      frame.src = "https://www.youtube.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
+      frame.title = title;
+      frame.setAttribute("loading", "eager");
+      frame.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+      frame.setAttribute("allowfullscreen", "");
+      frame.setAttribute("frameborder", "0");
+      facade.replaceWith(frame);
+    });
   });
 
   /* -------------------------------- reveal -------------------------------- */
