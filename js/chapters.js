@@ -418,10 +418,17 @@
       );
     }).join('');
 
+    var introMedia = (chapter.introGallery && chapter.introGallery.length)
+      ? '<div class="project-visual chapter-visual"><div class="image-container chapter-image-container">' + carouselBlock(chapter.introGallery, { label: chapter.title }) + '</div></div>'
+      : "";
+
     return (
       '<section class="chapter chapter--hackathons" id="' + esc(chapter.id) + '" aria-labelledby="' + esc(chapter.id) + '-title">' +
       '<div class="chapter-inner">' +
-      '<div class="project-content chapter-content chapter-intro" style="margin-bottom:40px;">' + chapterHead(chapter) + '</div>' +
+      '<div class="project-item chapter-item hack-intro-item">' +
+      '<div class="project-content chapter-content chapter-intro">' + chapterHead(chapter) + '</div>' +
+      introMedia +
+      '</div>' +
       cards +
       '</div></section>'
     );
@@ -429,9 +436,10 @@
 
   function renderEaii(chapter) {
     var details = '<div class="abstract-card reveal"><p class="abstract-label">Project</p><p>' + esc(chapter.projectName || '') + '</p></div>' +
-      '<div class="abstract-card reveal"><p class="abstract-label">Cohort details</p><p>' + esc(chapter.cohortDetails || '') + '</p></div>' +
       (chapter.note ? '<div class="abstract-card reveal"><p class="abstract-label">Note</p><p>' + esc(chapter.note) + '</p></div>' : '');
-    var media = '<div class="project-visual chapter-visual"><div class="image-container chapter-image-container"><div class="media-placeholder" style="height:400px;display:flex;align-items:center;justify-content:center;color:#8a2be2;flex-direction:column;gap:10px;">' + (ICONS.seal || '') + '<span style="color:#ababab;font-size:14px;">EAII Incubation</span></div></div></div>';
+    var media = chapter.image
+      ? '<div class="project-visual chapter-visual"><div class="image-container chapter-image-container">' + carouselBlock([chapter.image], { label: chapter.title }) + '</div></div>'
+      : '<div class="project-visual chapter-visual"><div class="image-container chapter-image-container"><div class="media-placeholder" style="height:400px;display:flex;align-items:center;justify-content:center;color:#8a2be2;flex-direction:column;gap:10px;">' + (ICONS.seal || '') + '<span style="color:#ababab;font-size:14px;">EAII Incubation</span></div></div></div>';
     return (
       '<section class="chapter chapter--eaii" id="' + esc(chapter.id) + '" aria-labelledby="' + esc(chapter.id) + '-title">' +
       '<div class="chapter-inner">' +

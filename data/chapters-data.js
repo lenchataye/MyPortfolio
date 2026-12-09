@@ -22,21 +22,25 @@ window.PORTFOLIO_CHAPTERS = {
       {
         kicker: "Selected",
         title: "EAII Incubation",
-        text: "Chosen for the Incubation Cohort at the Ethiopian Artificial Intelligence Institute.",
+        text: "Chosen for the Incubation Cohort at the Ethiopian Artificial Intelligence Institute with Blind-Tech.",
         anchor: "eaii-incubation",
-        image: null,
-        imageAlt: "EAII Incubation placeholder image"
+        image: {
+          src: "images/new%20images/eaii%20incubation.jpg",
+          width: 900,
+          height: 500,
+          alt: "EAII Incubation cohort"
+        }
       },
       {
         kicker: "First place",
         title: "AgroINNOVATIONS",
-        text: "First place in Russia with my field monitoring robots and hardware.",
+        text: "First place at the Russian government's 5-day agriculture hackathon with my field monitoring robots.",
         anchor: "russia",
         image: {
           src: "images/chapters/latest-russia.webp",
           width: 800,
           height: 1067,
-          alt: "Lencho Taye at the AgroINNOVATIONS festival in Russia"
+          alt: "Lencho Taye at the AgroINNOVATIONS competition"
         }
       },
       {
@@ -81,32 +85,32 @@ window.PORTFOLIO_CHAPTERS = {
       id: "russia",
       type: "event",
       tone: "gold",
-      label: "AgroINNOVATIONS Festival",
-      title: "First place in Russia",
-      meta: ["Robotics and hardware", "Winning project name to be added", "Year to be added"],
-      story: "I travelled to Russia with my robots and my hardware and came home with first place at the AgroINNOVATIONS festival. The projects watch a farm field on their own. They look for insects, apply insecticide when it is needed, water the soil, and send the owner a daily update. I also stood in front of Russian tech experts and presented EAGLOPEN, our student led STEM nonprofit from Ethiopia. Many of them showed strong interest in working with us. I presented my research there too. The win was only half of the story. The interest in what we are building together was the other half.",
+      label: "AgroINNOVATIONS Competition",
+      title: "First Place at AgroINNOVATIONS",
+      meta: ["Russian government competition", "5-day hackathon", "Astrakhan, Russia"],
+      story: "I joined a five-day agriculture hackathon run by the Russian government for talented Ethiopian youths. The goal was simple and hard at the same time: build projects that solve real agriculture problems in Ethiopia, under pressure, with five days on the clock. My team and I built field monitoring robots and hardware. They watch a farm field on their own, look for insects, apply insecticide when it is needed, water the soil, and send the owner a daily update. I won first place in the competition and earned a diploma from V.N. Tatishchev Astrakhan State University, one of the organizations collaborating on it. I also stood in front of Russian tech companies and education leaders and presented EAGLOPEN, our student led STEM nonprofit from Ethiopia, together with my research work. Many of them showed strong interest in working with us.",
       stats: [
         { value: "1st", label: "place" },
-        { value: "AgroINNOVATIONS", label: "festival" },
+        { value: "5", label: "day hackathon" },
         { value: "EAGLOPEN", label: "presented" },
         { value: "Research", label: "presented" }
       ],
-      badge: { title: "1st Place", subtitle: "AgroINNOVATIONS festival" },
+      badge: { title: "1st Place", subtitle: "AgroINNOVATIONS competition" },
       backdrop: {
         src: "images/chapters/russia-backdrop.webp",
         width: 960,
         height: 1280,
-        alt: "AgroINNOVATIONS festival backdrop in Russia"
+        alt: "AgroINNOVATIONS competition backdrop"
       },
       gallery: [
-        { src: "images/new%20images/russia-presentation1.jpg", width: 1200, height: 900, alt: "Lencho Taye presenting at the BRICS+ ecology competition in Russia", caption: "Presenting in Russia" },
-        { src: "images/new%20images/russia-presentation2.jpg", width: 1200, height: 900, alt: "Lencho Taye during the BRICS+ ecology competition presentation", caption: "BRICS+ competition" },
-        { src: "images/new%20images/russia-competition.jpg", width: 1200, height: 900, alt: "Lencho Taye at the BRICS+ ecology competition venue", caption: "At the competition" },
-        { src: "images/new%20images/russia-competition1.jpg", width: 1200, height: 900, alt: "Lencho Taye with participants at the BRICS+ ecology competition", caption: "With participants" }
+        { src: "images/new%20images/russia-presentation1.jpg", width: 1200, height: 900, alt: "Lencho Taye presenting at the AgroINNOVATIONS competition", caption: "Presenting" },
+        { src: "images/new%20images/russia-presentation2.jpg", width: 1200, height: 900, alt: "Lencho Taye during his AgroINNOVATIONS presentation", caption: "Presenting my work" },
+        { src: "images/new%20images/russia-competition.jpg", width: 1200, height: 900, alt: "Lencho Taye at the AgroINNOVATIONS competition venue", caption: "At the competition" },
+        { src: "images/new%20images/russia-competition1.jpg", width: 1200, height: 900, alt: "Lencho Taye with participants at the AgroINNOVATIONS competition", caption: "With participants" }
       ],
       video: {
         status: "local",
-        title: "AgroINNOVATIONS in Russia",
+        title: "AgroINNOVATIONS",
         note: "The field monitoring robots, the hardware, and the first place win, on video.",
         src: "images/new%20images/Lencho%20AgroInnovations.mp4",
         url: null,
@@ -114,7 +118,7 @@ window.PORTFOLIO_CHAPTERS = {
           src: "images/new%20images/russia-presentation1.jpg",
           width: 1200,
           height: 900,
-          alt: "Lencho Taye presenting in Russia"
+          alt: "Lencho Taye presenting at AgroINNOVATIONS"
         }
       },
       eaglopen: {
@@ -123,7 +127,7 @@ window.PORTFOLIO_CHAPTERS = {
         href: "https://eaglopen.org",
         cta: "Visit eaglopen.org"
       },
-      galleryTitle: "From the festival"
+      galleryTitle: "From the competition"
     },
 
     {
@@ -151,9 +155,9 @@ window.PORTFOLIO_CHAPTERS = {
         { src: "images/new%20images/cphia-flag.jpg", width: 1200, height: 900, alt: "Lencho Taye at CPHIA 2025", caption: "Africa CDC, Durban" }
       ],
       abstract: {
-        title: "[ABSTRACT TITLE]",
-        text: "Abstract text will be added here.",
-        note: "Reused exactly if the abstract already exists elsewhere. It does not exist in the repository yet."
+        title: "Responsible AI in African Health",
+        text: "I built a prototype-stage cervical cancer screening device that uses acetic acid together with AI to identify cervical cancer at its earliest stage.",
+        note: "Prototype stage, presented at CPHIA 2026."
       },
       video: {
         status: "embed",
@@ -303,8 +307,11 @@ window.PORTFOLIO_CHAPTERS = {
         ]
       },
       privacyNote: "Technical details available on request.",
-      mediaNote: "VIA screening images will be added here.",
+      mediaNote: "Prototype VIA+AI screening setup.",
       backdrop: null,
+      images: [
+        { src: "images/new%20images/cervical%20cancer.jpeg", width: 701, height: 438, alt: "VIA+AI cervical cancer screening prototype", caption: "VIA+AI screening prototype" }
+      ],
       gallery: []
     },
 
@@ -316,6 +323,13 @@ window.PORTFOLIO_CHAPTERS = {
       title: "Hackathons and programs",
       story: "I keep showing up where builders meet. AddisCoder taught me algorithms with Professor Jelani Nelson from UC Berkeley in Addis Ababa. Dev3pack pushed me through a hackathon with a team and a clock. At the EAII Summer Camp and the TAIK AI Camp I learned from people who build AI every day. I have taken part in other international hackathons too. Each one taught me the same lesson in a different way: ship fast, listen well, and stay humble in a room full of people who know more than you do.",
       note: "I have taken part in other international hackathons too.",
+      introGallery: [
+        { src: "gallery/web/daniel_lencho.jpg", width: 1200, height: 1600, alt: "Lencho Taye with Daniel at AddisCoder", caption: "With Daniel" },
+        { src: "gallery/web/bro_me.jpg", width: 1200, height: 1600, alt: "Lencho Taye with his brother at AddisCoder", caption: "Me and my bro" },
+        { src: "gallery/web/addiscoderteam.jpg", width: 1600, height: 1200, alt: "The AddisCoder team", caption: "AddisCoder team" },
+        { src: "gallery/web/alex_lencho.jpg", width: 1200, height: 1600, alt: "Lencho Taye with Alex at AddisCoder", caption: "With Alex" },
+        { src: "gallery/web/sonika_lencho.jpg", width: 1200, height: 1600, alt: "Lencho Taye with Sonika at AddisCoder", caption: "With Sonika" }
+      ],
       cards: [
         {
           title: "AddisCoder",
@@ -330,19 +344,25 @@ window.PORTFOLIO_CHAPTERS = {
           title: "Dev3pack hackathon",
           caption: "Built with a team and a clock.",
           text: "A hackathon where the work had to ship under pressure.",
-          images: []
+          images: [
+            { src: "images/new%20images/dev3pack.jpeg", width: 400, height: 400, alt: "Lencho Taye at the Dev3pack hackathon", caption: "Dev3pack hackathon" }
+          ]
         },
         {
           title: "EAII Summer Camp",
           caption: "AI at the Ethiopian Artificial Intelligence Institute.",
           text: "A summer camp with people who build AI every day.",
-          images: []
+          images: [
+            { src: "images/new%20images/eaii%20summer%20camp.jpg", width: 2048, height: 1523, alt: "Lencho Taye at the EAII Summer Camp", caption: "EAII Summer Camp" }
+          ]
         },
         {
           title: "TAIK AI Camp",
           caption: "Learning AI in a camp setting.",
           text: "An AI camp with lessons and hands on work.",
-          images: []
+          images: [
+            { src: "achiev-lead/TAIK.png", width: 2048, height: 2048, alt: "TAIK Pan-African AI Camp logo", caption: "TAIK AI Camp" }
+          ]
         }
       ]
     },
@@ -353,16 +373,19 @@ window.PORTFOLIO_CHAPTERS = {
       tone: "gold",
       label: "Selected",
       title: "EAII Incubation",
-      story: "I was selected for the Incubation Cohort of the Ethiopian Artificial Intelligence Institute for my project [EAII PROJECT NAME]. The goal is to turn the project into a final product. The cohort details are still to be added here. I am taking this slowly and seriously. Incubation is where an idea meets real users, real feedback and real deadlines. What I can say now is that I am grateful for the trust, and ready to do the quiet work that a product needs.",
-      projectName: "[EAII PROJECT NAME]",
-      cohortDetails: "[COHORT DETAILS OR DATE]",
+      story: "I was selected for the Incubation Cohort of the Ethiopian Artificial Intelligence Institute for my Blind-Tech project. Blind-Tech is work I did with blind people, built as more than seven sub projects. With it I won the STEM science and engineering fair representing STEMpower, then took it to the national stage and won the national science and engineering competition. The impact is real because it was shaped together with blind users, not just for them. In the incubation I am turning it into a final product. Incubation is where an idea meets real users, real feedback and real deadlines. I am taking this slowly and seriously.",
+      projectName: "Blind-Tech",
       steps: [
-        { name: "Idea", note: "" },
-        { name: "Incubation", note: "" },
+        { name: "Idea", note: "Blind-Tech, 7+ sub projects built with blind users" },
+        { name: "Incubation", note: "Ethiopian Artificial Intelligence Institute" },
         { name: "Final product", note: "" }
       ],
-      image: null,
-      imageNote: "EAII image will be added here. No EAII logo exists in the images folder."
+      image: {
+        src: "images/new%20images/eaii%20incubation.jpg",
+        width: 900,
+        height: 500,
+        alt: "EAII Incubation cohort"
+      }
     }
   ]
 };
