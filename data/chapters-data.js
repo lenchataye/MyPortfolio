@@ -33,14 +33,14 @@ window.PORTFOLIO_CHAPTERS = {
       },
       {
         kicker: "First place",
-        title: "AgroINNOVATIONS",
+        title: "Innovation Competition for the Agriculture",
         text: "First place at the Russian government's 5-day agriculture hackathon with my field monitoring robots.",
         anchor: "russia",
         image: {
           src: "images/chapters/latest-russia.webp",
           width: 800,
           height: 1067,
-          alt: "Lencho Taye at the AgroINNOVATIONS competition"
+          alt: "Lencho Taye at the Innovation Competition for the Agriculture"
         }
       },
       {
@@ -85,8 +85,8 @@ window.PORTFOLIO_CHAPTERS = {
       id: "russia",
       type: "event",
       tone: "gold",
-      label: "AgroINNOVATIONS Competition",
-      title: "First Place at AgroINNOVATIONS",
+      label: "Innovation Competition for the Agriculture",
+      title: "First Place at the Innovation Competition for the Agriculture",
       meta: ["Russian government competition", "5-day hackathon", "Astrakhan, Russia"],
       story: "I joined a five-day agriculture hackathon run by the Russian government for talented Ethiopian youths. The goal was simple and hard at the same time: build projects that solve real agriculture problems in Ethiopia, under pressure, with five days on the clock. My team and I built field monitoring robots and hardware. They watch a farm field on their own, look for insects, apply insecticide when it is needed, water the soil, and send the owner a daily update. I won first place in the competition and earned a diploma from V.N. Tatishchev Astrakhan State University, one of the organizations collaborating on it. I also stood in front of Russian tech companies and education leaders and presented EAGLOPEN, our student led STEM nonprofit from Ethiopia, together with my research work. Many of them showed strong interest in working with us.",
       stats: [
@@ -95,22 +95,22 @@ window.PORTFOLIO_CHAPTERS = {
         { value: "EAGLOPEN", label: "presented" },
         { value: "Research", label: "presented" }
       ],
-      badge: { title: "1st Place", subtitle: "AgroINNOVATIONS competition" },
+      badge: { title: "1st Place", subtitle: "Innovation Competition for the Agriculture" },
       backdrop: {
         src: "images/chapters/russia-backdrop.webp",
         width: 960,
         height: 1280,
-        alt: "AgroINNOVATIONS competition backdrop"
+        alt: "Innovation Competition for the Agriculture backdrop"
       },
       gallery: [
-        { src: "images/new%20images/russia-presentation1.jpg", width: 1200, height: 900, alt: "Lencho Taye presenting at the AgroINNOVATIONS competition", caption: "Presenting" },
-        { src: "images/new%20images/russia-presentation2.jpg", width: 1200, height: 900, alt: "Lencho Taye during his AgroINNOVATIONS presentation", caption: "Presenting my work" },
-        { src: "images/new%20images/russia-competition.jpg", width: 1200, height: 900, alt: "Lencho Taye at the AgroINNOVATIONS competition venue", caption: "At the competition" },
-        { src: "images/new%20images/russia-competition1.jpg", width: 1200, height: 900, alt: "Lencho Taye with participants at the AgroINNOVATIONS competition", caption: "With participants" }
+        { src: "images/new%20images/russia-presentation1.jpg", width: 1200, height: 900, alt: "Lencho Taye presenting at the Innovation Competition for the Agriculture", caption: "Presenting" },
+        { src: "images/new%20images/russia-presentation2.jpg", width: 1200, height: 900, alt: "Lencho Taye presenting at the Innovation Competition for the Agriculture", caption: "Presenting my work" },
+        { src: "images/new%20images/russia-competition.jpg", width: 1200, height: 900, alt: "Lencho Taye at the Innovation Competition for the Agriculture venue", caption: "At the competition" },
+        { src: "images/new%20images/russia-competition1.jpg", width: 1200, height: 900, alt: "Lencho Taye with participants at the Innovation Competition for the Agriculture", caption: "With participants" }
       ],
       video: {
         status: "local",
-        title: "AgroINNOVATIONS",
+        title: "Innovation Competition for the Agriculture",
         note: "The field monitoring robots, the hardware, and the first place win, on video.",
         src: "images/new%20images/Lencho%20AgroInnovations.mp4",
         url: null,
@@ -118,7 +118,7 @@ window.PORTFOLIO_CHAPTERS = {
           src: "images/new%20images/russia-presentation1.jpg",
           width: 1200,
           height: 900,
-          alt: "Lencho Taye presenting at AgroINNOVATIONS"
+          alt: "Lencho Taye presenting at the Innovation Competition for the Agriculture"
         }
       },
       eaglopen: {
@@ -195,13 +195,13 @@ window.PORTFOLIO_CHAPTERS = {
         alt: "Africa CDC Youth Pre Conference 2026 at the African Union"
       },
       gallery: [
-        { src: "images/new%20images/ypc1.jpg", width: 1200, height: 900, alt: "Lencho Taye at the 6th International Youth Peace Conference", caption: "At YPC 2026" },
-        { src: "images/new%20images/ypc2.jpg", width: 1200, height: 900, alt: "Lencho Taye at the 6th International Youth Peace Conference", caption: "Youth Peace Conference" },
-        { src: "images/new%20images/ypc3.jpg", width: 1200, height: 900, alt: "Lencho Taye at the 6th International Youth Peace Conference", caption: "At the conference" },
-        { src: "images/new%20images/ypc4.jpg", width: 1200, height: 900, alt: "Lencho Taye at the African Union during the 6th International Youth Peace Conference", caption: "African Union" },
-        { src: "images/new%20images/ypc-with-delegates1.jpg", width: 1200, height: 900, alt: "Lencho Taye with delegates at the Youth Peace Conference", caption: "With delegates" },
-        { src: "images/new%20images/ypc-with-delegates2.jpg", width: 1200, height: 900, alt: "Lencho Taye with delegates at the Youth Peace Conference", caption: "With delegates" },
-        { src: "images/new%20images/ypc-with-people.jpg", width: 1200, height: 900, alt: "Lencho Taye with participants at the Youth Peace Conference", caption: "With participants" }
+        { src: "images/new%20images/ypc1.jpg", width: 1200, height: 900, alt: "Lencho Taye at the Africa CDC Youth Pre Conference", caption: "At YPC 2026" },
+        { src: "images/new%20images/ypc2.jpg", width: 1200, height: 900, alt: "Lencho Taye at the Africa CDC Youth Pre Conference", caption: "Youth Pre Conference" },
+        { src: "images/new%20images/ypc3.jpg", width: 1200, height: 900, alt: "Lencho Taye at the Africa CDC Youth Pre Conference", caption: "At the conference" },
+        { src: "images/new%20images/ypc4.jpg", width: 1200, height: 900, alt: "Lencho Taye at the African Union during the Africa CDC Youth Pre Conference", caption: "African Union" },
+        { src: "images/new%20images/ypc-with-delegates1.jpg", width: 1200, height: 900, alt: "Lencho Taye with delegates at the Youth Pre Conference", caption: "With delegates" },
+        { src: "images/new%20images/ypc-with-delegates2.jpg", width: 1200, height: 900, alt: "Lencho Taye with delegates at the Youth Pre Conference", caption: "With delegates" },
+        { src: "images/new%20images/ypc-with-people.jpg", width: 1200, height: 900, alt: "Lencho Taye with participants at the Youth Pre Conference", caption: "With participants" }
       ],
       video: {
         status: "embed",
